@@ -1,0 +1,48 @@
+[
+  {
+    "mpn": "TPS62160",
+    "topology": "buck",
+    "vin_v": [3, 17],
+    "vout_v": [0.9, 6],
+    "output_max_a": 1,
+    "peak_limit_a": 1.45,
+    "max_duty": 1,
+    "frequency_hz": 2250000,
+    "reference_v": 0.8,
+    "reference_lc": {"inductor_uh": 3.3, "capacitor_uf": 22},
+    "diode_drop_v": 0,
+    "source": "https://www.ti.com/lit/ds/symlink/tps62160.pdf",
+    "source_location": "SLVSAM2E, §§7.5, 8.4.1, 9.2.2.3–5, Table 2",
+    "qualification": "2.25 MHz is typical and varies with operating point. 1.45 A static limit is specified at VIN=12 V and TJ=25 °C. 3.3 µH is the datasheet recommendation for low input voltage."
+  },
+  {
+    "mpn": "TPS55340",
+    "topology": "boost",
+    "vin_v": [2.9, 32],
+    "vout_v": [0, 38],
+    "output_max_a": null,
+    "peak_limit_a": 5.25,
+    "max_duty": 0.89,
+    "frequency_hz": 460000,
+    "reference_v": 1.229,
+    "diode_drop_v": 0.5,
+    "source": "https://www.ti.com/lit/ds/symlink/tps55340.pdf",
+    "source_location": "SLVSBD4E, §§6.3, 6.5, 8.2.1.2",
+    "qualification": "Output must exceed VIN. Frequency uses the 460 kHz table minimum at RFREQ=80 kΩ. Duty and current limits have datasheet test conditions. External diode drop of 0.5 V is a design assumption."
+  },
+  {
+    "mpn": "TPS61089",
+    "topology": "boost",
+    "vin_v": [2.7, 12],
+    "vout_v": [4.5, 12.6],
+    "output_max_a": null,
+    "peak_limit_a": 7.3,
+    "max_duty": null,
+    "frequency_hz": 500000,
+    "reference_v": 1.212,
+    "diode_drop_v": 0,
+    "source": "https://www.ti.com/lit/ds/symlink/tps61089.pdf",
+    "source_location": "SLVSD38C, §§1, 6.5, 8.2",
+    "qualification": "500 kHz is typical at RFSW=301 kΩ. Current limit uses RILIM=127 kΩ. Maximum duty is unqualified in this catalog record."
+  }
+]
