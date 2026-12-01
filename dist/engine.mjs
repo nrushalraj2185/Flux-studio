@@ -11,8 +11,11 @@ export function evaluate(req, catalog) {
   const {topology, vin_min_v:lo, vin_max_v:hi, vout_v:out, iout_a:load, ripple_v:ripple, efficiency} = req;
   if (![lo,hi,out,load,ripple,efficiency].every(n => Number.isFinite(n) && n > 0) || lo > hi || efficiency > 1) throw Error('Use positive values, an ordered input range, and efficiency at or below 1.');
   if (!['buck','boost'].includes(topology) || (topology === 'buck' ? out >= lo : out <= hi)) throw Error('The entire input range must be above output for buck or below output for boost.');
-  const buck = topology === 'buck', input = out * load / (lo * efficiency);
-  if (![out * load,input].every(Number.isFinite)) throw Error('The requested operating point exceeds the numerical range.');
+  const buck = topology === 'buck', power = out * load, input = power / (lo * efficiency);
+  const loss = power * (1 / efficiency - 1);
+  if (![power,input,loss].every(Number.isFinite) || power <= 0 || input <= 0) {
+    throw Error('The requested operating point exceeds the numerical range.');
+  }
   const shortlist = [], rejected = [];
   for (const part of catalog.filter(item => item.topology === topology)) {
     const item = {mpn:part.mpn, source:part.source, source_location:part.source_location, qualification:part.qualification};
@@ -47,7 +50,7 @@ export function evaluate(req, catalog) {
     shortlist.push({...item, reasons, sizing, operating_point});
   }
   shortlist.sort((a,b) => b.sizing.peak_current_headroom_fraction - a.sizing.peak_current_headroom_fraction || a.mpn.localeCompare(b.mpn));
-  return {requirements:req, catalog:'Offline TI datasheet snapshot', output_power_w:out * load, estimated_converter_loss_w:out * load * (1 / efficiency - 1), assumptions:{inductor_retained_fraction:.8, capacitor_retained_fraction:.5, esr_ripple_budget_fraction:.5, minimum_peak_current_headroom_fraction:.1}, shortlist, rejected};
+  return {requirements:req, catalog:'Offline TI datasheet snapshot', output_power_w:power, estimated_converter_loss_w:loss, assumptions:{inductor_retained_fraction:.8, capacitor_retained_fraction:.5, esr_ripple_budget_fraction:.5, minimum_peak_current_headroom_fraction:.1}, shortlist, rejected};
 }
 
 function flatten(value, prefix = '', entries = new Map()) {

@@ -7,8 +7,41 @@
 <main><div class="hero"><div><div class="eyebrow mint" id="topology"></div><h1 id="title"></h1><p id="subtitle"></p></div><button id="save" class="primary">▣ &nbsp; Save revision</button></div>
 <div class="tabs" role="group" aria-label="Workspace views"><button data-tab="design">◈ &nbsp; Design</button><button data-tab="files">▤ &nbsp; Files</button><button data-tab="compare">⇄ &nbsp; Compare</button></div>
 <section id="content" aria-live="polite"></section></main>
-<aside class="assistant"><div class="assistant-head"><span class="spark">✦</span><div><strong>Design assistant</strong><small id="assistant-mode">Project context · local analysis</small></div><button id="settings" title="Configure OpenAI" aria-label="Configure OpenAI">⚙</button></div><div class="context" id="context"></div><div id="messages" aria-live="polite"></div><div class="composer"><div class="suggestions"><button data-ask="Review this design">Review design</button><button data-ask="Explain revision changes">Explain changes</button></div><form id="chat"><textarea id="question" aria-label="Ask about this project" placeholder="Ask about this project…" required></textarea><button class="primary" aria-label="Send question">↑</button></form><small id="privacy">Local analysis uses the active project and comparison.</small></div></aside>
+<aside class="assistant"><div class="assistant-head"><span class="spark">✦</span><div><strong>FLUX</strong><small id="assistant-mode">Project engineering assistant</small></div><button id="flux-settings" type="button" aria-label="Design assistant settings" title="Design assistant settings">⚙</button></div><div class="flux-modes" role="group" aria-label="FLUX mode">
+<button type="button" data-flux-mode="ask" aria-pressed="true">Ask</button>
+<button type="button" data-flux-mode="design" aria-pressed="false">Design</button>
+<button type="button" data-flux-mode="validate" aria-pressed="false">Validate</button>
+</div><div class="context" id="context" aria-label="Active project context"></div><div id="messages" aria-live="polite"></div><div class="composer"><div class="suggestions"><button data-ask="Review this design" data-workflow="review">Review design</button><button data-ask="Explain revision changes" data-workflow="compare">Explain changes</button><button type="button" data-ask="Compare the screened components and show their ranking." data-workflow="ask" data-mode-command="ask">Compare components</button>
+<button type="button" data-ask="Explain the selected component and its screening result." data-workflow="ask" data-selected-command hidden>Explain component</button>
+<button type="button" data-prompt="Propose a load current of " data-mode-command="design" hidden>Change load</button>
+<button type="button" data-prompt="Propose a ripple limit of " data-mode-command="design" hidden>Change ripple limit</button>
+<button type="button" data-ask="Validate the current requirements and explain rejected constraints." data-workflow="review" data-mode-command="validate" hidden>Check constraints</button>
+<button id="flux-stop" type="button" hidden>Stop</button><button id="flux-retry" type="button" hidden>Retry</button></div><form id="chat"><textarea id="question" aria-label="Ask about this project" placeholder="Ask FLUX about this project…" maxlength="2000" required></textarea><button id="flux-send" class="primary" aria-label="Send question">↑</button></form><small id="flux-privacy">Sending shares this project’s design context with OpenAI.</small></div></aside>
 </div>
 <dialog id="project-dialog"><form id="create"><h2>Start a design project</h2><label>Project name<input name="name" required maxlength="70" placeholder="Sensor power rail"></label><label>Design brief<input name="brief" required placeholder="5V to 3.3V 500mA" value="5V to 3.3V 500mA"></label><p class="muted">Enter input voltage, output voltage and load current.</p><div class="actions"><button type="button" data-close="project-dialog">Cancel</button><button class="primary">Create project</button></div></form></dialog>
-<dialog id="model-dialog"><form id="configure"><h2>Connect OpenAI</h2><p class="muted">Your API key stays in memory until reload or disconnect. Asking the model sends the active requirements, sizing report, and selected revision comparison to OpenAI.</p><label>API key<input name="key" type="password" autocomplete="off" required></label><label>Model<input name="model" value="gpt-4.1-mini" required></label><div class="actions"><button type="button" id="disconnect">Disconnect</button><button type="button" data-close="model-dialog">Cancel</button><button class="primary">Connect</button></div></form></dialog>
+<dialog id="flux-settings-dialog" aria-labelledby="flux-settings-title">
+  <div class="memory-heading"><h2 id="flux-settings-title">FLUX settings</h2><button type="button" id="flux-settings-close" aria-label="Close FLUX settings">Close</button></div>
+  <form id="flux-preferences">
+    <label class="memory-toggle"><input name="enabled" type="checkbox"> Enable FLUX memory and personalization</label>
+    <p class="muted">Stored in this browser. Turning memory off pauses saving and reuse. Design requirements and revisions remain in Studio.</p>
+    <div class="memory-fields">
+      <label>Engineering experience<select name="experience"><option value="">Default</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></label>
+      <label>Explanation style<select name="explanation"><option value="">Default</option><option value="concise">Concise</option><option value="detailed">Detailed</option></select></label>
+      <label>Design priority<select name="priority"><option value="">No preference</option><option value="cost">Cost</option><option value="efficiency">Efficiency</option><option value="compactness">Compactness</option></select></label>
+      <label>Preferred manufacturers<input name="manufacturers" maxlength="408" placeholder="TI, Analog Devices"></label>
+      <label>Preferred component packages<input name="packages" maxlength="408" placeholder="QFN, SOIC"></label>
+      <label>Budget preferences<input name="budget" maxlength="120" placeholder="Optional unit cost or budget goal"></label>
+    </div>
+    <small id="flux-confirmed" class="muted"></small>
+    <div class="actions"><button type="button" id="flux-preferences-delete">Delete saved preferences</button><button type="submit" class="primary">Save settings</button></div>
+  </form>
+  <section class="memory-project">
+    <h3>Project memory</h3><p class="muted" id="flux-memory-project"></p>
+    <form id="flux-decision"><label>Design decision<input id="flux-decision-text" maxlength="320" required placeholder="Record why you chose an option"></label><button type="submit" id="flux-decision-add">Save design decision</button></form>
+    <ul id="flux-decisions"></ul>
+    <h3>Saved feedback</h3><ul id="flux-feedback"></ul>
+    <button type="button" id="flux-clear-project-memory">Clear project memory</button>
+  </section>
+  <p id="flux-settings-status" role="status"></p>
+</dialog>
 <div id="toast" role="status"></div><script type="module" src="app.mjs"></script></body></html>

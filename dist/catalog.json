@@ -28,7 +28,7 @@
     "diode_drop_v": 0.5,
     "source": "https://www.ti.com/lit/ds/symlink/tps55340.pdf",
     "source_location": "SLVSBD4E, §§6.3, 6.5, 8.2.1.2",
-    "qualification": "Output must exceed VIN. Frequency uses the 460 kHz table minimum at RFREQ=80 kΩ. Duty and current limits have datasheet test conditions. External diode drop of 0.5 V is a design assumption."
+    "qualification": "Output must exceed VIN. Frequency uses the 460 kHz table minimum at RFREQ=80 kΩ. The 89% maximum-duty minimum applies at VFB=1 V and RFREQ=80 kΩ; the 5.25 A minimum peak limit is specified at Dmax. The 1.229 V reference is typical. External diode drop of 0.5 V is a design assumption."
   },
   {
     "mpn": "TPS61089",
@@ -42,7 +42,7 @@
     "reference_v": 1.212,
     "diode_drop_v": 0,
     "source": "https://www.ti.com/lit/ds/symlink/tps61089.pdf",
-    "source_location": "SLVSD38C, §§1, 6.5, 8.2",
-    "qualification": "500 kHz is typical at RFSW=301 kΩ. Current limit uses RILIM=127 kΩ. Maximum duty is unqualified in this catalog record."
+    "source_location": "SLVSD38C, §§7.3, 7.5, 9.2.2.3",
+    "qualification": "500 kHz is typical at RFSW=301 kΩ. Peak limit uses the 7.3 A minimum at RILIM=127 kΩ. The 1.212 V reference is typical in PWM mode. Maximum duty is unqualified in this catalog record."
   }
 ]
